@@ -10,12 +10,14 @@ public sealed class UtilsTest
 {
 	[DataRow("Resources/Calculator.lnk", @"\system32\calc.exe")]
 	[DataRow("Resources/Excel 2016.lnk", @"\Installer\{90160000-0011-0000-1000-0000000FF1CE}\xlicons.exe")]
-	[DataTestMethod]
+	[TestMethod]
 	public void GetShortcutTarget(string lnk, string subpath)
 	{
-		var windir = GetFolderPath(SpecialFolder.Windows);
+		var excepted = GetFolderPath(SpecialFolder.Windows) + subpath;
 		var target = Utils.GetShortcutTarget(lnk);
-		Assert.AreEqual(windir + subpath, target);
+
+		// 拿到的路径可能大小写不一样，但 Windows 是大小写无关的，这里转换一下。
+		Assert.AreEqual(excepted.ToLower(), target.ToLower());
 	}
 
 	/*
@@ -30,26 +32,25 @@ public sealed class UtilsTest
 
 	[DataRow("not/exists/folder")]
 	[DataRow("Resources/Calculator")]
-	[DataTestMethod]
+	[TestMethod]
 	public void GetShortcutTargetFileNotExists(string file)
 	{
-		Assert.ThrowsException<FileNotFoundException>(() => Utils.GetShortcutTarget(file));
+		Assert.Throws<FileNotFoundException>(() => Utils.GetShortcutTarget(file));
 	}
 
 	[TestMethod]
 	public void GetShortcutTargetWhenFileIsNotALink()
 	{
-		Assert.ThrowsException<InvalidOperationException>(() => Utils.GetShortcutTarget("Resources/config.ini"));
+		Assert.Throws<InvalidOperationException>(() => Utils.GetShortcutTarget("Resources/config.ini"));
 	}
 
 	[DataRow("@INVALID_VALUE")]
 	[DataRow("shell32.dll,INVALID")]
 	[DataRow("")]
-	[ExpectedException(typeof(FormatException))]
-	[DataTestMethod]
+	[TestMethod]
 	public void ExtractStringWithInvalidText(string value)
 	{
-		Utils.ExtractStringResource(value);
+        Assert.Throws<FormatException>(() => Utils.ExtractStringResource(value));
 	}
 
 	[TestMethod]

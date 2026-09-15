@@ -15,18 +15,16 @@ public sealed class RuleFileReaderTest
 		Assert.AreEqual(string.Empty, reader.Read());
 	}
 
-	[ExpectedException(typeof(ArgumentException))]
 	[TestMethod]
 	public void ThrowOnReadInvalidLineEnd()
 	{
-		new RuleFileReader("\r\n\r\n").Read();
+		Assert.Throws<ArgumentException>(() => new RuleFileReader("\r\n\r\n").Read());
 	}
 
-	[ExpectedException(typeof(ArgumentException))]
 	[TestMethod]
 	public void ThrowOnMoveNextInvalidLineEnd()
 	{
-		new RuleFileReader("\r\n\r\n").MoveNext();
+        Assert.Throws<ArgumentException>(() => new RuleFileReader("\r\n\r\n").MoveNext());
 	}
 
 	[TestMethod]
@@ -51,7 +49,7 @@ public sealed class RuleFileReaderTest
 	[DataRow("First\nSecond")]
 	[DataRow("\nFirst\nSecond\n")]
 	[DataRow("First\nSecond\n\n")]
-	[DataTestMethod]
+	[TestMethod]
 	public void ReadLines(string text)
 	{
 		var reader = new RuleFileReader(text);

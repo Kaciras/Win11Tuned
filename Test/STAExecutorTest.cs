@@ -8,11 +8,10 @@ namespace Win11Tuned.Test;
 public sealed class STAExecutorTest
 {
 	// STAExecutor 是全局的，如果该测试失败可能影响到其他测试。
-	[ExpectedException(typeof(ArgumentException))]
 	[TestMethod]
 	public void SetSyncContext()
 	{
-		STAExecutor.SetSyncContext(new ThreadSyncContext());
+        Assert.Throws<ArgumentException>(() => STAExecutor.SetSyncContext(new ThreadSyncContext()));
 	}
 
 	[TestMethod]

@@ -33,7 +33,7 @@ public sealed class FileAttributeRuleTest
 
 	[DataRow(FileAttributes.Directory, false)]
 	[DataRow(TARGET, true)]
-	[DataTestMethod]
+	[TestMethod]
 	public void Check(FileAttributes attrs, bool expected)
 	{
 		var rule = new FileAttributeRule("test", attrs, "test", "for test");
