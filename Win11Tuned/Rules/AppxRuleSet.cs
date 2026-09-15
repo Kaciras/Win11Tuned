@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using Win11Tuned.Properties;
 using Windows.ApplicationModel;
 using Windows.Foundation;
@@ -14,7 +15,6 @@ public sealed class AppxRuleSet : OptimizableSet
 	public string Name => Resources.UWPApps;
 
 	readonly HashSet<string> uninstall = [];
-
 	readonly List<string> install = [];
 
 	public void Uninstall(string name)
@@ -29,9 +29,7 @@ public sealed class AppxRuleSet : OptimizableSet
 
 	public IEnumerable<Optimizable> Scan()
 	{
-		// TODO: DeprovisionPackageForAllUsersAsync 彻底删除 
 		var packageManager = new PackageManager();
-
         return packageManager
 			.FindPackagesForUser("")
 			.Where(package => uninstall.Contains(package.Id.Name))
@@ -91,9 +89,11 @@ public sealed class UninstallAppx : Optimizable
 		var packageManager = new PackageManager();
 		var task = packageManager.RemovePackageAsync(package.Id.FullName);
 
-		var @event = new ManualResetEvent(false);
-		task.Completed = (_, _) => @event.Set();
-		@event.WaitOne();
+		// 因为目标是新装系统，假定所有预装包都在用户包里，无需清理用户没有但预装有的。
+		var task2 = packageManager.DeprovisionPackageForAllUsersAsync(package.Id.FamilyName);
+
+		task.GetResults();
+        task2.GetResults();
 
 		if (task.Status == AsyncStatus.Error)
 		{
