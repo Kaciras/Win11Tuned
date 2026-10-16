@@ -54,7 +54,7 @@ Microsoft\Office\Office ClickToRun Service Monitor
 给微软发错误报告的垃圾任务。
 
 Microsoft\Windows\Defrag\ScheduledDefrag
-整理磁盘碎片的任务，想手动运行的可以禁用它。该任务也可以在碎片整理和优化驱动器工具里修改。
+定时整理磁盘碎片的任务，想手动运行的可以禁用它。该任务也可以在碎片整理和优化驱动器工具里修改。
 
 HP\Consent Manager Launcher
 如果禁用了 HP Analytics Service 服务则应该把它也禁了
@@ -71,3 +71,12 @@ Microsoft\Windows\LanguageComponentsInstaller\ReconcileLanguageResources
 
 Microsoft\Windows\AppxDeploymentClient\UCPD velocity
 跟 UCPD 服务配套的东西，需要一起禁了。
+
+Microsoft\Windows\Flighting\FeatureConfig\UsageDataReceiver
+遥测相关，上报一些 Windows 功能的使用情况。
+
+Microsoft\Windows\Flighting\FeatureConfig\UsageDataFlushing
+遥测相关，上报一些 Windows 功能的使用情况。
+
+Microsoft\Windows\Flighting\FeatureConfig\UsageDataReporting
+遥测相关，上报一些 Windows 功能的使用情况。
