@@ -173,6 +173,10 @@ UCPD
 User Choice Protection Driver，阻止用户修改一些系统配置的监控程序，微软犯贱的产物。某些报道称还会偷偷上传数据。
 Disabled
 
+Ndu
+负责网络流量使用情况的监控，可能消耗性能，不需要此功能的可以关了。
+Disabled
+
 # ================ HP 服务 ================
 
 HpTouchpointAnalyticsService
