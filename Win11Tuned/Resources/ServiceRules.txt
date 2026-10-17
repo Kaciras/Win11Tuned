@@ -3,6 +3,7 @@
 # SensorService 禁用后控制面板的 Power & Battery 会崩溃。
 # DisplayEnhancementService 禁用后无法调节屏幕亮度。
 # SecurityHealthService 整合到 Microsoft Defender 规则里了。
+# rdyboost 驱动禁用会导致无法启动
 
 BDESVC
 不使用 BitLocker 加密的话可以禁了，禁用后 设置/BitLocker 不可用，默认手动但必定会被启动。
@@ -175,6 +176,10 @@ Disabled
 
 Ndu
 负责网络流量使用情况的监控，可能消耗性能，不需要此功能的可以关了。
+Disabled
+
+CldFlt
+OneDrive 的文件按需功能实现，可以无缝在网盘何本地之间访问文件，不使用 OneDrive 的可以禁了。
 Disabled
 
 # ================ HP 服务 ================
