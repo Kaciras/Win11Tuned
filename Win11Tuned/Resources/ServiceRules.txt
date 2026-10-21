@@ -4,6 +4,7 @@
 # DisplayEnhancementService 禁用后无法调节屏幕亮度。
 # SecurityHealthService 整合到 Microsoft Defender 规则里了。
 # rdyboost 驱动禁用会导致无法启动
+# storqosflt 驱动禁用会导致无法快速启动，全量重启正常。
 
 BDESVC
 不使用 BitLocker 加密的话可以禁了，禁用后 设置/BitLocker 不可用，默认手动但必定会被启动。

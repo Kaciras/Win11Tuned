@@ -89,7 +89,7 @@ public sealed class RuleProvider(bool adminMode)
 		{
             RuleSets.Add(new RuleList("禁用 Microsoft Defender", microsoftDefenderSet));
 
-            var startup = new StartupRuleSet(true);
+			var startup = new StartupRuleSet(true);
             startup.Add("^RtkAudUService$");
             startup.Add("^SecurityHealth$");
             RuleSets.Add(startup);
@@ -101,6 +101,7 @@ public sealed class RuleProvider(bool adminMode)
 
 			others.Add(new PowerShellPolicyRule());
 			others.Add(new ExplorerFolderRule());
+			others.Add(new NetworkComponentRule());
 			others.Add(new RegFileRule(
 				"把注销 DLL/OCX 组件 添加到右键菜单",
 				"方便地注销各种 Shell 扩展",
