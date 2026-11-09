@@ -10,6 +10,12 @@ AllowTelemetry
 禁止发送诊断数据
 不向 Microsoft 发送诊断数据，该策略的说明上写着教育版和企业版才能禁止。
 
+HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection
+DisableOneSettingsDownloads
+1
+禁止连接 OneSettings
+也是一个遥测功能，向 Microsoft 报告你系统的“健康”情况，建议关了。
+
 HKLM\SOFTWARE\Policies\Microsoft\Windows\System
 UploadUserActivities
 0
@@ -88,3 +94,10 @@ SmartScreenEnabled
 0
 关闭 Edge 浏览器的 SmartScreen
 SmartScreen 是什么自己搜，没啥用的东西关了吧。
+
+HKLM\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient
+EnableMulticast
+0
+关闭 LLMNR 协议
+微软发明的一种局域网广播解析主机名的协议，已被 mDNS 替代，建议关闭以防安全漏洞。
+
